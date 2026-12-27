@@ -31,10 +31,13 @@ export default function BlogPage() {
   }, {} as Record<string, number>)
 
   return (
-    <div className="max-w-[1100px] mx-auto px-6 py-12">
+    <div className="max-w-[1100px] mx-auto px-6 py-14">
       <header className="mb-10">
-        <h1 className="text-3xl font-bold text-[#333333]">스토리</h1>
-        <p className="mt-3 text-gray-500">개발, 디자인, 기술에 대한 이야기를 기록합니다.</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C87D3B] mb-2">
+          Writing Archive
+        </p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#262322] tracking-tight">스토리</h1>
+        <p className="mt-3 text-[#73685F]">개발, 디자인, 기술에 대한 이야기를 기록합니다.</p>
       </header>
 
       <BlogList posts={allPosts} categories={categories} counts={counts} />

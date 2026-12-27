@@ -9,29 +9,33 @@ interface CategoryFilterProps {
   counts: Record<string, number>
 }
 
-export function CategoryFilter({ categories, activeCategory, onSelect, counts }: CategoryFilterProps) {
+export function CategoryFilter({
+  categories,
+  activeCategory,
+  onSelect,
+  counts,
+}: CategoryFilterProps) {
   return (
     <div className="flex flex-wrap gap-2 mb-10">
       {categories.map((category) => {
         const isActive = activeCategory === category
-        
+
         return (
           <button
             key={category}
             onClick={() => onSelect(category)}
             className={cn(
-              "px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 ease-in-out border",
+              "px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 ease-in-out border cursor-pointer",
               isActive
-                ? "bg-[#7c9070] text-white border-[#7c9070] shadow-md scale-105" // 활성
-                : "bg-white text-gray-500 border-gray-100 hover:border-[#7c9070] hover:text-[#7c9070]" // 비활성
+                ? "bg-[#C87D3B] text-white border-[#C87D3B] shadow-[0_4px_14px_rgba(200,125,59,0.28)]"
+                : "bg-white text-[#6E655E] border-[#EAE2D7] hover:border-[#C87D3B] hover:text-[#9E5A22]"
             )}
           >
             {category}
-            {/* [수정] 괄호 포맷 및 색상 적용 */}
-            <span 
+            <span
               className={cn(
-                "ml-1.5 text-xs font-bold", 
-                isActive ? "text-[#D8E983]" : "text-gray-300" // 활성 시 라임색, 비활성 시 연회색
+                "ml-1.5 text-xs font-bold",
+                isActive ? "text-[#FFF1DC]" : "text-[#B5AAA0]"
               )}
             >
               ({counts[category]})

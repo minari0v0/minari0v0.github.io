@@ -29,11 +29,14 @@ export default function ProjectsPage() {
   })
 
   return (
-    <div className="max-w-[1100px] mx-auto px-6 py-12">
+    <div className="max-w-[1100px] mx-auto px-6 py-14">
       {/* Header */}
       <header className="mb-12">
-        <h1 className="text-3xl font-bold text-[#333333]">프로젝트</h1>
-        <p className="mt-3 text-gray-500">풍부한 상상과 호기심으로 만들어 온 다양한 프로젝트를 소개합니다.</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C87D3B] mb-2">
+          Project Archive
+        </p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#262322] tracking-tight">프로젝트</h1>
+        <p className="mt-3 text-[#73685F]">풍부한 상상과 호기심으로 만들어 온 다양한 프로젝트를 소개합니다.</p>
       </header>
 
       {/* 3-column Grid */}

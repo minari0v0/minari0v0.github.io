@@ -106,17 +106,16 @@ export default function TableOfContents() {
                 /* 레벨별 들여쓰기 */
                 ${heading.level === 1 ? "pl-0" : ""}
                 ${heading.level === 2 ? "pl-3" : ""}
-                ${heading.level === 3 ? "pl-6 border-l-2 border-gray-100" : ""} 
+                ${heading.level === 3 ? "pl-6 border-l-2 border-[#EAE2D7]" : ""} 
 
                 /* 레벨별 글자 크기 */
                 ${heading.level === 1 ? "text-[16px]" : ""}
                 ${heading.level === 2 ? "text-[14.5px] opacity-90" : ""}
                 ${heading.level === 3 ? "text-[13.5px] opacity-80" : ""}
 
-                /* [수정됨] 느낌표(!)를 붙여서 호버 색상을 강제 적용 */
                 ${activeId === heading.id
-                  ? "text-[#748E63] scale-105 origin-left opacity-100 font-medium" 
-                  : "text-gray-300 hover:!text-[#97A87A] scale-100" // <--- 여기 ! 추가
+                  ? "text-[#9E5A22] scale-105 origin-left opacity-100 font-medium" 
+                  : "text-[#B5AAA0] hover:!text-[#C87D3B] scale-100"
                 }
               `}
             >

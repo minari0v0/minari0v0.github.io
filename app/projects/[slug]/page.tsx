@@ -55,7 +55,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <div className="flex items-center justify-between mb-8">
             <Link
               href="/projects"
-              className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-[#7c9070] transition-colors"
+              className="inline-flex items-center text-sm font-medium text-[#73685F] hover:text-[#9E5A22] transition-colors"
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
               모든 프로젝트
@@ -67,11 +67,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </div>
 
           <header className="mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-[#333333] mb-5 leading-tight tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#262322] mb-5 leading-tight tracking-tight">
               {frontmatter.title}
             </h1>
             
-            <p className="text-xl text-gray-500 font-medium mb-8 leading-relaxed">
+            <p className="text-lg sm:text-xl text-[#6E655E] font-medium mb-8 leading-relaxed">
               {frontmatter.description}
             </p>
 
@@ -79,7 +79,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               {frontmatter.tags?.map((tag: string) => (
                 <span
                   key={tag}
-                  className="px-3 py-1.5 text-sm font-bold text-white bg-[#7c9070] rounded-full shadow-sm"
+                  className="px-3 py-1 text-xs font-bold text-[#9E5A22] bg-[#F5EFE6] border border-[#E7DAC8] rounded-full"
                 >
                   {tag}
                 </span>
@@ -87,7 +87,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             </div>
 
             {frontmatter.thumbnail && (
-              <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-10 shadow-lg bg-gray-50 border border-gray-100">
+              <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-10 shadow-[0_12px_36px_rgba(38,35,34,0.08)] bg-[#F3EDE4] border border-[#EAE2D7]">
                  <Image 
                    src={frontmatter.thumbnail} 
                    alt={frontmatter.title} 
@@ -105,7 +105,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                   href={frontmatter.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-5 py-2.5 rounded-lg border border-gray-200 bg-white text-gray-700 text-base font-bold hover:border-[#7c9070] hover:text-[#7c9070] transition-all hover:scale-105 active:scale-95 shadow-sm"
+                  className="inline-flex items-center px-5 py-2.5 rounded-full border border-[#EAE2D7] bg-white text-[#262322] text-sm font-bold hover:border-[#C87D3B] hover:text-[#9E5A22] transition-all hover:scale-[1.02] active:scale-95 shadow-xs"
                 >
                   <Globe className="mr-2 h-4 w-4" />
                   Live Demo 보러가기

@@ -56,34 +56,34 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-12">
         <article className="min-w-0">
           
-          <header className="mb-10 border-b border-gray-100 pb-10">
-            {/* 태그 (기존 유지) */}
+          <header className="mb-10 border-b border-[#EAE2D7] pb-10">
+            {/* 태그 */}
             <div className="flex flex-wrap gap-2 mb-6">
               {post.tags?.map((tag: string) => (
                 <span
                   key={tag}
-                  className="px-3 py-1.5 text-sm font-bold text-white bg-[#7c9070] rounded-full shadow-sm"
+                  className="px-3 py-1 text-xs font-bold text-[#9E5A22] bg-[#F5EFE6] border border-[#E7DAC8] rounded-full"
                 >
                   {tag}
                 </span>
               ))}
             </div>
 
-            {/* 제목 (기존 유지) */}
-            <h1 className="text-4xl font-bold text-[#333333] mb-4 leading-tight break-keep">
+            {/* 제목 */}
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#262322] mb-4 leading-tight break-keep tracking-tight">
               {post.title}
             </h1>
             
-            {/* [수정] 날짜 옆에 카테고리 추가 */}
-            <div className="flex items-center text-gray-500 font-medium mt-4">
-              <Calendar className="mr-2 h-5 w-5 text-[#7c9070]" />
+            {/* 날짜 및 카테고리 */}
+            <div className="flex items-center text-[#73685F] font-medium mt-4 text-sm">
+              <Calendar className="mr-2 h-4 w-4 text-[#C87D3B]" />
               <span>{dateDisplay}</span>
               
               {/* 구분점 */}
-              <span className="mx-3 text-gray-300">·</span>
+              <span className="mx-3 text-[#D5C9B9]">·</span>
               
               {/* 카테고리 */}
-              <span className="text-[#7c9070] font-bold">
+              <span className="text-[#9E5A22] font-bold">
                 {post.category || "General"}
               </span>
             </div>
@@ -116,7 +116,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           <div className="mt-10 flex justify-center">
             <Link
               href="/blog"
-              className="inline-flex items-center px-6 py-3 rounded-full bg-gray-50 text-gray-600 font-medium hover:bg-[#7c9070] hover:text-white transition-all duration-300"
+              className="inline-flex items-center px-6 py-3 rounded-full bg-white border border-[#EAE2D7] text-[#5C534C] font-semibold hover:bg-[#262322] hover:text-white hover:border-[#262322] transition-all duration-300 shadow-xs"
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
               목록으로 돌아가기

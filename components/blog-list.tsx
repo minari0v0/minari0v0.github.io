@@ -3,6 +3,7 @@
 import { useState } from "react"
 import LoadingLink from "@/components/loading-link"
 import Image from "next/image"
+import { ArrowUpRight } from "lucide-react"
 import { CategoryFilter } from "@/components/category-filter"
 
 interface BlogPost {
@@ -23,64 +24,64 @@ interface BlogListProps {
 export function BlogList({ posts, categories, counts }: BlogListProps) {
   const [activeCategory, setActiveCategory] = useState("전체")
 
-  const filteredPosts = activeCategory === "전체"
-    ? posts
-    : posts.filter((post) => (post.category || "General") === activeCategory)
+  const filteredPosts =
+    activeCategory === "전체"
+      ? posts
+      : posts.filter((post) => (post.category || "General") === activeCategory)
 
   return (
     <>
-      <CategoryFilter 
-        categories={categories} 
-        activeCategory={activeCategory} 
+      <CategoryFilter
+        categories={categories}
+        activeCategory={activeCategory}
         onSelect={setActiveCategory}
         counts={counts}
       />
 
-      {/* [복구] 기존 그리드 간격 유지 */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filteredPosts.map((post) => (
-          <LoadingLink key={post.slug} href={`/blog/${post.slug}`} className="group block h-full">
-            {/* [복구] '카드 UI' 스타일 (하얀 박스 + 테두리 + 그림자) 완벽 복원 */}
-            <article className="bg-white rounded-xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 h-full flex flex-col">
-              
-              {/* 이미지 영역 (뱃지는 제거됨) */}
-              <div className="relative aspect-video overflow-hidden bg-gray-50 border-b border-gray-50">
+          <LoadingLink
+            key={post.slug}
+            href={`/blog/${post.slug}`}
+            className="group block h-full"
+          >
+            <article className="bg-white rounded-2xl border border-[#EAE2D7]/90 overflow-hidden shadow-[0_2px_10px_rgba(38,35,34,0.03)] hover:shadow-[0_16px_36px_rgba(38,35,34,0.09)] hover:border-[#D9C7B2] hover:-translate-y-1.5 transition-all duration-300 h-full flex flex-col">
+              {/* 이미지 영역 */}
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#F3EDE4] border-b border-[#F0E9DF]">
                 <Image
                   src={post.image || "/placeholder.svg"}
                   alt={post.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  unoptimized 
+                  className="object-cover group-hover:scale-[1.05] transition-transform duration-500 ease-out"
+                  unoptimized
                 />
+                <div className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/92 backdrop-blur-md text-[#262322] flex items-center justify-center shadow-md opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <ArrowUpRight className="w-4 h-4 text-[#9E5A22]" />
+                </div>
               </div>
 
               {/* 컨텐츠 영역 */}
               <div className="p-5 flex flex-col flex-1">
-                {/* 제목 */}
-                <h2 className="text-lg font-bold text-[#333333] group-hover:text-[#7c9070] transition-colors line-clamp-2 leading-tight mb-2">
+                <h2 className="text-[17px] font-bold text-[#262322] group-hover:text-[#9E5A22] transition-colors line-clamp-2 leading-snug mb-2 tracking-tight">
                   {post.title}
                 </h2>
 
-                {/* 요약 */}
-                <p className="text-sm text-gray-500 line-clamp-2 break-keep mb-4 flex-1">
+                <p className="text-sm text-[#6E655E] line-clamp-2 break-keep leading-relaxed mb-4 flex-1">
                   {post.excerpt}
                 </p>
 
-                {/* [수정] 하단 정보: 날짜 · 카테고리 (루시드 드림 스타일) */}
-                <div className="mt-auto pt-4 border-t border-gray-50 flex items-center text-xs font-medium text-gray-400">
+                <div className="mt-auto pt-3.5 border-t border-[#F0E9DF] flex items-center text-xs font-medium text-[#8C8076]">
                   <time>
-                    {new Date(post.date).toLocaleDateString("ko-KR", { 
-                      year: "numeric", 
-                      month: "long", 
-                      day: "numeric" 
+                    {new Date(post.date).toLocaleDateString("ko-KR", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
                     })}
                   </time>
-                  
-                  {/* 구분점 */}
-                  <span className="mx-2 text-[10px] text-gray-300">●</span>
-                  
-                  {/* 카테고리 (강조색) */}
-                  <span className="text-[#7c9070] font-bold">
+
+                  <span className="mx-2 text-[9px] text-[#D5C9B9]">●</span>
+
+                  <span className="text-[#9E5A22] font-bold">
                     {post.category || "General"}
                   </span>
                 </div>
