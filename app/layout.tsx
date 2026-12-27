@@ -4,10 +4,11 @@ import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { getBlogPosts, getProjectPosts } from "@/lib/mdx"
 import "./globals.css"
-import "katex/dist/katex.min.css";
+import "katex/dist/katex.min.css"
 
-// 폰트 설정 (app/fonts 폴더 안에 파일이 있어야 함)
+// 폰트 설정
 const paperlogy = localFont({
   src: [
     { path: "./fonts/Paperlogy-4Regular.ttf", weight: "400", style: "normal" },
@@ -20,7 +21,7 @@ const paperlogy = localFont({
 
 export const metadata: Metadata = {
   title: "minari0v0's blog",
-  description: "프로젝트와 스토리를 기록하는 개발자 아카이브"
+  description: "프로젝트와 스토리를 기록하는 개발자 아카이브",
 }
 
 export default function RootLayout({
@@ -28,13 +29,31 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // ⌘K 커맨드 팔레트용 경량 검색 인덱스 생성 (빌드 타임 정적 주입)
+  const projects = getProjectPosts().map((p) => ({
+    type: "project" as const,
+    slug: p.slug,
+    title: p.title,
+    subtitle: p.description || "",
+    tags: p.tags || [],
+    href: `/projects/${p.slug}`,
+  }))
+
+  const posts = getBlogPosts().map((p) => ({
+    type: "post" as const,
+    slug: p.slug,
+    title: p.title,
+    subtitle: p.excerpt || "",
+    tags: p.tags || [],
+    href: `/blog/${p.slug}`,
+  }))
+
+  const searchItems = [...projects, ...posts]
+
   return (
     <html lang="ko">
-      {/* [수정] 'font-sans' 클래스 제거! 
-         이제 globals.css의 body 스타일이 적용되어 Paperlogy 폰트가 나옵니다.
-      */}
-      <body className={`${paperlogy.variable} antialiased min-h-screen flex flex-col`}>
-        <Navbar />
+      <body className={`${paperlogy.variable} antialiased min-h-screen flex flex-col bg-[#FAF8F5] text-[#262322] selection:bg-[#C87D3B]/20 selection:text-[#262322]`}>
+        <Navbar searchItems={searchItems} />
         <main className="flex-1">{children}</main>
         <Footer />
         <Analytics />

@@ -43,7 +43,7 @@ export default function LoadingLink({ href, children, className, ...props }: Loa
          이제 카드의 transform 속성에 영향을 받지 않고 전체 화면을 덮습니다.
       */}
       {isLoading && mounted && createPortal(
-        <div className="fixed inset-0 z-40 pt-[80px] bg-white animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-40 pt-[80px] bg-[#FAF8F5] animate-in fade-in duration-200">
            <SkeletonView />
         </div>,
         document.body
