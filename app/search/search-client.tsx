@@ -68,8 +68,8 @@ function SearchContent({ initialProjects, initialPosts }: SearchClientProps) {
       {/* 1. 검색 결과 헤더 (검색창 제거됨) */}
       {!isQueryEmpty && (
         <h1 className="text-3xl font-bold mb-10 text-center md:text-left animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <span className="text-[#333333]">&apos;{query}&apos;</span>{" "}
-          <span className="text-gray-300">검색 결과</span>
+          <span className="text-[#262322]">&apos;{query}&apos;</span>{" "}
+          <span className="text-[#B5AAA0]">검색 결과</span>
         </h1>
       )}
 
@@ -87,8 +87,8 @@ function SearchContent({ initialProjects, initialPosts }: SearchClientProps) {
               {/* 프로젝트 섹션 */}
               {results.projects.length > 0 && (
                 <section>
-                  <h2 className="text-xl font-bold text-gray-800 mb-6 border-l-4 border-[#7c9070] pl-3">
-                    프로젝트 <span className="text-[#7c9070] ml-1">{results.projects.length}</span>
+                  <h2 className="text-xl font-bold text-[#262322] mb-6 border-l-4 border-[#C87D3B] pl-3">
+                    프로젝트 <span className="text-[#C87D3B] ml-1">{results.projects.length}</span>
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {results.projects.map((project) => (
@@ -112,8 +112,8 @@ function SearchContent({ initialProjects, initialPosts }: SearchClientProps) {
               {/* 스토리 섹션 */}
               {results.posts.length > 0 && (
                 <section>
-                  <h2 className="text-xl font-bold text-gray-800 mb-6 border-l-4 border-[#7c9070] pl-3">
-                    스토리 <span className="text-[#7c9070] ml-1">{results.posts.length}</span>
+                  <h2 className="text-xl font-bold text-[#262322] mb-6 border-l-4 border-[#C87D3B] pl-3">
+                    스토리 <span className="text-[#C87D3B] ml-1">{results.posts.length}</span>
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {results.posts.map((post) => (
@@ -153,20 +153,20 @@ function SkeletonSection() {
   return (
     <section>
       {/* 제목 스켈레톤 */}
-      <div className="h-8 w-32 bg-gray-200 rounded-md mb-6 animate-pulse" />
+      <div className="h-8 w-32 bg-[#EAE2D7] rounded-md mb-6 animate-pulse" />
       
       {/* 카드 그리드 스켈레톤 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="h-[380px] bg-white rounded-2xl border border-gray-100 overflow-hidden">
-            <div className="h-48 bg-gray-200 animate-pulse" /> {/* 이미지 영역 */}
+          <div key={i} className="h-[380px] bg-white rounded-2xl border border-[#EAE2D7] overflow-hidden">
+            <div className="h-48 bg-[#EFE8DE] animate-pulse" /> {/* 이미지 영역 */}
             <div className="p-5 space-y-3">
-              <div className="h-6 w-3/4 bg-gray-200 rounded animate-pulse" /> {/* 제목 */}
-              <div className="h-4 w-full bg-gray-100 rounded animate-pulse" /> {/* 설명 1 */}
-              <div className="h-4 w-2/3 bg-gray-100 rounded animate-pulse" /> {/* 설명 2 */}
+              <div className="h-6 w-3/4 bg-[#EFE8DE] rounded animate-pulse" /> {/* 제목 */}
+              <div className="h-4 w-full bg-[#F5F0E8] rounded animate-pulse" /> {/* 설명 1 */}
+              <div className="h-4 w-2/3 bg-[#F5F0E8] rounded animate-pulse" /> {/* 설명 2 */}
               <div className="pt-4 flex gap-2">
-                <div className="h-6 w-12 bg-gray-100 rounded animate-pulse" /> {/* 태그 */}
-                <div className="h-6 w-12 bg-gray-100 rounded animate-pulse" />
+                <div className="h-6 w-12 bg-[#F5F0E8] rounded-full animate-pulse" /> {/* 태그 */}
+                <div className="h-6 w-12 bg-[#F5F0E8] rounded-full animate-pulse" />
               </div>
             </div>
           </div>
